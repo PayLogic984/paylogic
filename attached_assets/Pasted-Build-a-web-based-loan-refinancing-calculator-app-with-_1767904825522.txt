@@ -1,0 +1,54 @@
+Build a web-based loan refinancing calculator app with a clean, mobile-friendly interface.
+
+The app should compare refinancing a loan from "My Current Bank" to "New Bank" and show whether it's worth it.
+
+Split the page into two main sections side-by-side (or stacked on mobile):
+
+1. **My Current Bank** (the bank where the loan is now)
+   - Input fields:
+     - Current remaining principal (number, in currency)
+     - Fixed interest rate (in %, during fixed period)
+     - Number of months remaining in fixed rate period
+     - Variable interest rate (in %, after fixed period)
+     - Number of months remaining in variable rate period
+     - Monthly installment during fixed period
+     - Monthly installment during variable period
+     - Early repayment fee (in % of remaining principal)
+   - Auto-calculated fields (read-only):
+     - Early repayment fee amount (= remaining principal × early repayment fee %)
+     - Other costs (manual input in absolute amount)
+     - Total costs to close the loan (early repayment fee + other costs + any accrued interest if applicable – for now just fee + other costs)
+
+2. **New Bank** (the bank that wants to refinance)
+   - Input fields (mostly the same as above, but different fees):
+     - New loan amount (this should default to the remaining principal from current bank, but editable)
+     - Fixed interest rate (in %)
+     - Number of months in fixed rate period (total new loan term can be calculated as fixed + variable months)
+     - Variable interest rate (in %)
+     - Number of months in variable rate period
+     - Expected monthly installment during fixed period
+     - Expected monthly installment during variable period
+     - Approval/administration fee (in % of new loan amount)
+     - Notary costs (absolute amount)
+     - Other costs (absolute amount)
+   - Auto-calculated fields:
+     - Approval fee amount (= new loan amount × approval fee %)
+     - Total upfront costs for new loan (approval fee + notary + other costs)
+
+3. **Comparison Summary** (at the bottom)
+   - Total cost to leave current bank (from section 1)
+   - Total upfront cost for new bank (from section 2)
+   - Monthly payment comparison (fixed and variable periods)
+   - Potential monthly savings
+   - Total interest cost estimate over the remaining period (optional but nice if possible)
+   - Clear recommendation: "Worth refinancing" or "Not worth it" based on total costs and savings (simple logic is fine)
+
+Additional requirements:
+- Use React or plain HTML/CSS/JS – make it responsive for mobile.
+- All inputs should be numbers with proper validation.
+- Calculations should update in real-time as user types.
+- Use clear labels in Macedonian language (or English if easier).
+- Add currency symbol (ден or MKD).
+- Make it look professional and easy to use.
+
+Start with a simple, clean design.

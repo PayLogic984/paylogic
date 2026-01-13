@@ -1,0 +1,67 @@
+Build an advanced "Кредитна способност и амортизационен план" section/tab in the existing loan affordability/refinancing calculator app. Make it mobile-friendly, responsive, with real-time calculations, Macedonian labels, currency symbols (ден and €), and professional UI (use colors: green for OK, red for warnings).
+
+Key features:
+
+1. **Валута на новиот кредит** (Currency selection - very important!)
+   - Dropdown: "Денари (MKD)" or "Евро (EUR со девизна клаузула)"
+   - This affects DSTI limits, interest rates, and displays (switch currency symbol automatically)
+
+2. **Приходи (Household Income)**
+   - Primary applicant: "Месечен нето приход од плата (ден)" input
+   - Button: "Додади ко-кредитобарател" → up to 4 co-applicants, each with own "Месечен нето приход" input
+   - Auto-sum: "Вкупни месечни приходи на домаќинството" (total income)
+
+3. **Постоечки обврски (Existing Monthly Obligations)**
+   - Title: "Внесете постоечки месечни обврски на кредитобарателите и ко-кредитобаратели"
+   - Loans/Credits: 3 initial "Месечна рата по кредит" inputs + button to add more (max total 10)
+     - Auto-sum: "Вкупни рати по кредити"
+   - Credit Cards: 1 initial "Износ на кредитна картичка" + button to add up to 4 more
+     - For each: Auto monthly payment = 3% of balance
+     - Auto-sum: "Вкупни минимални ануитети по картички"
+   - Overdrafts: 1 initial "Износ на овердрафт" + button to add up to 2 more
+     - For each: Monthly cost = (amount × 12%) / 12 (monthly interest only)
+     - Auto-sum: "Вкупни трошоци по овердрафти"
+   - Final auto-sum: "Вкупни постоечки месечни обврски" (total existing obligations)
+
+4. **Регулаторни лимити според НБРМ (DSTI limits - January 2026)**
+   - Dropdown: "Тип на кредит"
+     - "Прв стан/куќа (без постоечко живеалиште на име)" → DSTI 55% за MKD, 50% за EUR
+     - "Останати случаи (втор стан, рефинансирање итн.)" → DSTI 50% за MKD, 45% за EUR
+   - Auto-select DSTI % based on currency and type
+   - Max new installment = (Total income × DSTI %) - Total existing obligations
+
+5. **Параметри за новиот кредит**
+   - Каматна стапка (%) input – default 4.5% за MKD, 3.8–4.2% за EUR (user can change)
+   - Рок на отплата (месеци) – default 360 (30 години), min 120, max 360
+     - User can reduce term → warn if new installment > max allowed: "Новата рата го надминува капацитетот за плаќање за X ден!"
+   - Цена на имотот (ден/€) – user input for desired property value
+   - LTV max: 90% за прв стан, 75% за останати (auto based on type)
+   - Auto: Max loan amount = min( capacity from DSTI, property value × LTV % )
+   - Минимално учество: property value - max loan
+   - Input for "Внеси поголемо учество" (optional, higher than min)
+     - Then: Final loan = property value - user's down payment
+   - Final outputs: 
+     - Максимален износ на кредит: X (ден/€)
+     - Потребно минимално учество: Y
+     - Месечна рата за финалниот кредит: Z
+
+6. **Амортизационен план (Amortization Schedule)**
+   - Button: "Прикажи амортизационен план" (show/hide table)
+   - Table with columns (for the final calculated loan):
+     - Месец/Број
+     - Месечна рата
+     - Камата во ратата
+     - Главница во ратата
+     - Преостанат долг
+   - Generate full table for up to 360 months (use standard annuity formula: PMT = P * (r*(1+r)^n)/((1+r)^n-1), then monthly breakdown)
+   - Show totals: Вкупна камата платена, Вкупно вратено
+   - Make table scrollable on mobile
+
+Additional:
+- All calculations real-time on input change
+- Warnings/red text if exceeds DSTI or LTV
+- Disclaimer at bottom: "Ова е приближна пресметка според регулативите на НБРМ (јануари 2026). Консултирајте банка за точна понуда и персонализирани услови."
+- Use JS for mortgage PMT and amortization logic (implement standard formula)
+- Responsive, clean design with tabs/sections
+
+Start building step-by-step: first income/obligations, then DSTI/capacity, then LTV/loan amount, finally amortization table.
